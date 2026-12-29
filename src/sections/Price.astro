@@ -1,0 +1,45 @@
+---
+import type { Copy } from '../content/it';
+import { company } from '../content/site';
+interface Props { t: Copy }
+const { t } = Astro.props;
+const plans = [{ ...t.price.monthly, amount: company.monthly }, { ...t.price.yearly, amount: company.yearly }];
+---
+<section class="section" id={t.ids.price}>
+  <div class="wrap grid">
+    <div>
+      <h2>{t.price.title}</h2>
+      <p class="lead">{t.price.text} {t.price.vat}</p>
+      <a class="button" href={`#${t.ids.contact}`}>{t.price.cta}</a>
+    </div>
+    <div class="plans">
+      {plans.map((plan) => (
+        <div>
+          <h3>{plan.name}</h3>
+          <p class="amount"><strong>{plan.amount} €</strong> <span>{plan.unit}</span></p>
+          <p class="note">{plan.note}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  section { background: var(--tint); }
+  .grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2.5rem, 6vw, 6.5rem); align-items: center; }
+  .lead { max-width: 26rem; }
+  .button { margin-top: 2rem; }
+  .plans { display: grid; grid-template-columns: 1fr 1fr; background: #fff; border: 1px solid var(--line); border-radius: 0.5rem; }
+  .plans > div { padding: clamp(1.5rem, 2.6vw, 2.5rem); }
+  .plans > div + div { border-left: 1px solid var(--line); }
+  h3 { font-weight: 500; color: var(--muted); }
+  .amount { margin-top: clamp(2rem, 4vw, 4rem); display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.6rem; }
+  strong { font-size: clamp(2.75rem, 1.6rem + 2.9vw, 4.25rem); font-weight: 500; line-height: 1.05; letter-spacing: -0.045em; white-space: nowrap; }
+  .amount span { color: var(--muted); }
+  .note { margin-top: 0.75rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); }
+  @media (max-width: 60rem) { .grid { grid-template-columns: 1fr; } }
+  @media (max-width: 34rem) {
+    .plans { grid-template-columns: 1fr; }
+    .plans > div + div { border-left: 0; border-top: 1px solid var(--line); }
+    .amount { margin-top: 0.75rem; }
+  }
+</style>

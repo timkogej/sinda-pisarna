@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pisarna.sinda.si/sitemap-index.xml

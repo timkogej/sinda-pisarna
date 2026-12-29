@@ -1,0 +1,20 @@
+---
+import type { Copy } from '../content/it';
+interface Props { t: Copy }
+const { t } = Astro.props;
+---
+<div class="wrap">
+  <ul>{t.facts.map((fact) => <li><strong>{fact.title}</strong><p>{fact.text}</p></li>)}</ul>
+</div>
+<style>
+  ul { display: grid; grid-template-columns: repeat(3, 1fr); padding-block: 2.75rem; border-bottom: 1px solid var(--line); }
+  li { padding-inline: clamp(1.25rem, 3vw, 3rem); border-left: 1px solid var(--line); }
+  li:first-child { padding-left: 0; border-left: 0; }
+  strong { font-weight: 550; font-size: var(--t-h3); letter-spacing: -0.012em; }
+  p { margin-top: 0.3rem; color: var(--muted); max-width: 22rem; }
+  @media (max-width: 60rem) {
+    ul { grid-template-columns: 1fr; padding-block: 0.5rem; }
+    li { padding: 1.4rem 0; border-left: 0; border-top: 1px solid var(--line); }
+    li:first-child { border-top: 0; }
+  }
+</style>

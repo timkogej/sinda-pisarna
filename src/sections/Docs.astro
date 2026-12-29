@@ -1,0 +1,65 @@
+---
+import type { Copy } from '../content/it';
+import { company } from '../content/site';
+interface Props { t: Copy }
+const { t } = Astro.props;
+const d = t.docs;
+---
+<section class="section" id={t.ids.docs}>
+  <div class="wrap grid">
+    <div class="desk" aria-hidden="true">
+      <div class="under"></div>
+      <div class="sheet" data-seal>
+        <p class="name">{d.sheet.title}</p>
+        <i></i><i></i><i class="short"></i>
+        <dl>
+          <div><dt>{d.sheet.company}</dt><dd data-company>{t.hero.company}</dd></div>
+          <div><dt>{d.sheet.seat}</dt><dd>{company.street}, {company.postcode} {company.city}</dd></div>
+        </dl>
+        <i></i><i class="short"></i>
+        <p class="sign">{d.sheet.sign}</p>
+        <span class="seal">{d.sheet.seal}</span>
+      </div>
+    </div>
+    <div>
+      <h2>{d.title}</h2>
+      <p class="lead">{d.text}</p>
+      <ul>{d.items.map((item) => <li><h3>{item.title}</h3><p>{item.text}</p></li>)}</ul>
+    </div>
+  </div>
+</section>
+<style>
+  section { padding-top: 0; scroll-margin-top: 2.5rem; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(2.5rem, 6vw, 6.5rem); align-items: center; }
+  .lead { max-width: 28rem; }
+  ul { margin-top: clamp(1.75rem, 3vw, 2.5rem); }
+  li { padding-block: 1.1rem; border-top: 1px solid var(--line); }
+  li:last-child { border-bottom: 1px solid var(--line); }
+  li p { color: var(--muted); }
+
+  .desk { position: relative; aspect-ratio: 1.08; overflow: hidden; container-type: inline-size; border-radius: var(--radius); background: linear-gradient(66deg, rgb(150 157 170 / 0.55) 8%, transparent 20%, transparent 52%, rgb(150 157 170 / 0.4) 58%, rgb(150 157 170 / 0.4) 60%, transparent 67%, transparent 90%, rgb(150 157 170 / 0.4)), #cfd2d5; }
+  .under, .sheet { position: absolute; left: 20%; top: 11%; width: 60%; height: 105%; background: linear-gradient(100deg, #f0f0ed, #fbfbf9 45%, #f4f4f1); box-shadow: 0.3cqw 0.5cqw 0.8cqw rgb(25 33 52 / 0.18), 1.2cqw 2cqw 4cqw rgb(25 33 52 / 0.2); }
+  .under { rotate: 5deg; translate: 5% 2%; }
+  .sheet { rotate: -2deg; padding: 6cqw 6cqw; font-size: 2.15cqw; line-height: 1.4; }
+  .name { font-size: 3.1cqw; font-weight: 550; letter-spacing: -0.02em; margin-bottom: 3cqw; }
+  i { display: block; height: 0.4cqw; margin-top: 1.35cqw; background: #d3d7dd; }
+  .short { width: 62%; }
+  dl { margin-block: 4cqw; border-top: 1px solid #c6cbd3; }
+  dl div { display: grid; grid-template-columns: 11cqw 1fr; gap: 1cqw; padding-block: 1.5cqw; border-bottom: 1px solid #c6cbd3; }
+  dt { color: var(--muted); }
+  dd { margin: 0; font-weight: 550; }
+  .sign { margin-top: 15cqw; width: 22cqw; padding-top: 1cqw; border-top: 1px solid var(--ink); color: var(--muted); }
+  .seal { position: absolute; right: 6cqw; top: 58cqw; padding: 1.1cqw 1.9cqw; font-size: 3cqw; font-weight: 650; line-height: 1.1; color: var(--stamp); border: 0.45cqw solid; border-radius: 0.6cqw; rotate: -7deg; opacity: 0.85; mix-blend-mode: multiply; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .seal { opacity: 0; scale: 1.3; transition: opacity 0.16s linear, scale 0.3s cubic-bezier(0.3, 0, 0.2, 1); }
+    :global(.js) [data-seal]:global(.is-on) .seal { opacity: 0.85; scale: 1; }
+  }
+  @media (max-width: 60rem) {
+    .grid { grid-template-columns: 1fr; }
+    .desk { order: 2; margin-inline: calc(-1 * var(--edge)); border-radius: 0; }
+    .sheet, .under { left: 14%; width: 72%; }
+    .sheet { font-size: 2.6cqw; }
+    .name { font-size: 3.7cqw; }
+    dl div { grid-template-columns: 13cqw 1fr; }
+  }
+</style>

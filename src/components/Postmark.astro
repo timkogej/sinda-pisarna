@@ -1,0 +1,30 @@
+---
+/** Odtis žiga: filter rahlo razje rob in barvo, kot pri pravem črnilu. */
+interface Props { country: string }
+const { country } = Astro.props;
+const wave = (y: number) => `M187 ${y}` + 'c14 -9 26 -9 40 0s26 9 40 0'.repeat(2);
+---
+<svg viewBox="0 0 360 180" fill="none" stroke="#b3202a" stroke-width="2" aria-hidden="true">
+  <defs>
+    <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="fine" />
+      <feDisplacementMap in="SourceGraphic" in2="fine" scale="1.2" result="rough" />
+      <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="23" />
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3.2 2.95" result="wear" />
+      <feComposite in="rough" in2="wear" operator="in" />
+    </filter>
+    <path id="arc-top" d="M31 90a59 59 0 0 1 118 0" />
+    <path id="arc-bottom" d="M20 90a70 70 0 0 0 140 0" />
+  </defs>
+  <g filter="url(#ink)">
+    <circle cx="90" cy="90" r="80" />
+    <circle cx="90" cy="90" r="50" stroke-width="1.4" />
+    {[54, 72, 90, 108, 126].map((y) => <path d={wave(y)} />)}
+    <path d="M46 78h88M46 103h88" stroke-width="1.4" />
+    <g fill="#b3202a" stroke="none" font-weight="600" text-anchor="middle" style="font-family: var(--font)">
+      <text font-size="15" letter-spacing="1.4"><textPath href="#arc-top" startOffset="50%">1230 Domžale</textPath></text>
+      <text font-size="15" letter-spacing="1.4"><textPath href="#arc-bottom" startOffset="50%">{country}</textPath></text>
+      <text x="90" y="96" font-size="17">SinDa</text>
+    </g>
+  </g>
+</svg>

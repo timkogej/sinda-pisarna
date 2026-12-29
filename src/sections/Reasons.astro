@@ -1,0 +1,20 @@
+---
+import type { Copy } from '../content/it';
+import Title from '../components/Title.astro';
+interface Props { t: Copy }
+const { t } = Astro.props;
+---
+<section class="section">
+  <div class="wrap">
+    <div class="top"><Title text={t.reasons.title} /><p class="lead">{t.reasons.text}</p></div>
+    <ul>{t.reasons.items.map((item) => <li><h3>{item.title}</h3><p>{item.text}</p></li>)}</ul>
+  </div>
+</section>
+<style>
+  .top { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem clamp(2.5rem, 6vw, 6.5rem); align-items: end; }
+  .lead { margin: 0; }
+  ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.75rem, 3.5vw, 3.5rem); margin-top: clamp(2.75rem, 5vw, 4.5rem); }
+  li { padding-top: 1.25rem; border-top: 1px solid var(--ink); }
+  li p { margin-top: 0.5rem; color: var(--muted); }
+  @media (max-width: 60rem) { .top, ul { grid-template-columns: 1fr; } }
+</style>

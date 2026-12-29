@@ -1,0 +1,64 @@
+---
+import '@fontsource-variable/geist/wght.css';
+import latin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
+import '../styles/global.css';
+import type { Copy } from '../content/it';
+import { company } from '../content/site';
+import { it } from '../content/it';
+import { sl } from '../content/sl';
+
+interface Props { t: Copy; page: 'home' | 'buses' }
+const { t, page } = Astro.props;
+const pathOf = (copy: Copy) => (page === 'home' ? copy.path : copy.busPath);
+const meta = page === 'home' ? t.meta : t.buses.meta;
+const url = (path: string) => new URL(path, Astro.site).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: page === 'home' ? t.brand : t.buses.more,
+  description: meta.description,
+  url: url(pathOf(t)),
+  provider: {
+    '@type': 'Organization',
+    name: company.legalName,
+    email: company.email,
+    vatID: company.vatId,
+    address: { '@type': 'PostalAddress', streetAddress: company.street, postalCode: company.postcode, addressLocality: company.city, addressCountry: 'SI' },
+  },
+  ...(page === 'home' && {
+    areaServed: ['IT', 'SI'],
+    offers: [
+      { '@type': 'Offer', price: company.monthly, priceCurrency: 'EUR', description: t.price.monthly.name },
+      { '@type': 'Offer', price: company.yearly, priceCurrency: 'EUR', description: t.price.yearly.name },
+    ],
+  }),
+};
+---
+<!doctype html>
+<html lang={t.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="canonical" href={url(pathOf(t))} />
+    <link rel="alternate" hreflang="it" href={url(pathOf(it))} />
+    <link rel="alternate" hreflang="sl" href={url(pathOf(sl))} />
+    <link rel="alternate" hreflang="x-default" href={url(pathOf(it))} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={latin} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:url" content={url(pathOf(t))} />
+    <meta property="og:locale" content={t.lang === 'it' ? 'it_IT' : 'sl_SI'} />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+  </head>
+  <body>
+    <a class="skip" href="#vsebina">{t.skip}</a>
+    <slot />
+    <script>import '../scripts/page.ts';</script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+---
+import type { Copy } from '../content/it';
+interface Props { t: Copy }
+const { t } = Astro.props;
+---
+<section class="section" id={t.ids.faq}>
+  <div class="wrap grid">
+    <h2>{t.faq.title}</h2>
+    <div>{t.faq.items.map((item) => <details name="faq"><summary>{item.q}</summary><p>{item.a}</p></details>)}</div>
+  </div>
+</section>
+<style>
+  .grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 2rem clamp(2.5rem, 6vw, 6.5rem); }
+  details { border-top: 1px solid var(--line); interpolate-size: allow-keywords; }
+  details:last-child { border-bottom: 1px solid var(--line); }
+  summary { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding-block: 1.25rem; font-size: var(--t-h3); font-weight: 500; line-height: 1.35; letter-spacing: -0.012em; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ''; flex: none; width: 0.8rem; height: 0.8rem; margin-right: 0.25rem; background: linear-gradient(currentColor 0 0) center / 100% 1.5px no-repeat, linear-gradient(currentColor 0 0) center / 1.5px 100% no-repeat; transition: rotate 0.25s var(--ease); }
+  [open] summary::after { rotate: 45deg; }
+  summary:hover { color: #2c4a94; }
+  p { padding-bottom: 1.4rem; max-width: 36rem; color: var(--muted); }
+  details::details-content { height: 0; overflow: clip; transition: height 0.3s var(--ease), content-visibility 0.3s allow-discrete; }
+  details[open]::details-content { height: auto; }
+  @media (prefers-reduced-motion: reduce) { details::details-content { transition: none; } }
+  @media (max-width: 60rem) { .grid { grid-template-columns: 1fr; } }
+</style>

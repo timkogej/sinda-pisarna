@@ -1,0 +1,31 @@
+---
+import type { Copy } from '../content/it';
+import Base from './Base.astro';
+import Hero from '../sections/Hero.astro';
+import Facts from '../sections/Facts.astro';
+import Mail from '../sections/Mail.astro';
+import Price from '../sections/Price.astro';
+import Reasons from '../sections/Reasons.astro';
+import Docs from '../sections/Docs.astro';
+import BusTeaser from '../sections/BusTeaser.astro';
+import BusPage from '../sections/BusPage.astro';
+import Faq from '../sections/Faq.astro';
+import Contact from '../sections/Contact.astro';
+interface Props { t: Copy; page: 'home' | 'buses' }
+const { t, page } = Astro.props;
+---
+<Base t={t} page={page}>
+  {page === 'buses' ? <main><BusPage t={t} /></main> : (
+    <main>
+      <Hero t={t} />
+      <Facts t={t} />
+      <Mail t={t} />
+      <Price t={t} />
+      <Reasons t={t} />
+      <Docs t={t} />
+      <BusTeaser t={t} />
+      <Faq t={t} />
+    </main>
+  )}
+  <Contact t={t} subject={page === 'home' ? t.contact.subject : t.buses.subject} />
+</Base>

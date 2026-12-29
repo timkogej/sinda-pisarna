@@ -1,0 +1,8 @@
+---
+/** Naslov sekcije: vsak stavek se začne v svoji vrstici. */
+interface Props { text: string; as?: 'h1' | 'h2' }
+const { text, as: Tag = 'h2' } = Astro.props;
+const sentences = text.split(/(?<=[.?]) /);
+---
+<Tag>{sentences.map((sentence, index) => <Fragment>{index > 0 && ' '}<span>{sentence}</span></Fragment>)}</Tag>
+<style>span { display: block; text-wrap: balance; }</style>

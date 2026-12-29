@@ -1,0 +1,54 @@
+---
+import type { Copy } from '../content/it';
+import { company } from '../content/site';
+interface Props { t: Copy; subject: string }
+const { t, subject } = Astro.props;
+const c = t.contact;
+---
+<section class="section" id={t.ids.contact}>
+  <div class="wrap grid">
+    <div>
+      <h2>{c.title}</h2>
+      <p class="lead">{c.text}</p>
+      <dl>
+        <div><dt>{c.email}</dt><dd><a href={`mailto:${company.email}?subject=${encodeURIComponent(subject)}`}>{company.email}</a></dd></div>
+        <div><dt>{c.phone}</dt><dd>{company.phone ? <a href={`tel:${company.phone.replace(/\s/g, '')}`}>{company.phone}</a> : <mark>{c.phoneMissing}</mark>}</dd></div>
+        <div><dt>{c.address}</dt><dd>{company.street}<br />{company.postcode} {company.city}, {t.hero.country}</dd></div>
+      </dl>
+    </div>
+    <form action={`mailto:${company.email}`} method="post" enctype="text/plain" data-form data-to={company.email} data-subject={subject}>
+      <label>{c.form.name}<input class="field" name={c.form.name} autocomplete="name" required /></label>
+      <label>{c.form.company} <small>({c.form.optional})</small><input class="field" name={c.form.company} data-company-field autocomplete="organization" maxlength="60" /></label>
+      <label>{c.form.message}<textarea class="field" name={c.form.message} rows="5" required></textarea></label>
+      <button class="button" type="submit">{c.form.send}</button>
+      <p>{c.form.note}</p>
+    </form>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <span>{company.legalName}</span><span>{c.vatId}: {company.vatId}</span>
+  </div>
+</footer>
+<style>
+  section { background: var(--tint); }
+  .grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2.5rem, 6vw, 6.5rem); align-items: start; }
+  .lead { max-width: 25rem; }
+  dl { margin-top: clamp(2rem, 3.5vw, 3rem); display: grid; gap: 1.1rem; }
+  dl div { display: grid; grid-template-columns: 6.5rem 1fr; }
+  dt { color: var(--muted); }
+  dd { margin: 0; font-weight: 500; }
+  mark { color: var(--ink); background: #ffe14d; padding: 0.1em 0.35em; }
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; padding: clamp(1.25rem, 3vw, 2.75rem); background: #fff; border: 1px solid var(--line); border-radius: 0.5rem; }
+  label { font-size: 0.9375rem; font-weight: 500; }
+  small { font-size: 1em; font-weight: 400; color: var(--muted); }
+  .field { margin-top: 0.5rem; }
+  label:nth-of-type(3) { grid-column: 1 / -1; }
+  textarea { height: auto; min-height: 8.5rem; padding-block: 0.8rem; resize: vertical; }
+  .button { justify-self: start; }
+  form p { align-self: center; font-size: 0.9375rem; line-height: 1.45; color: var(--muted); }
+  footer { border-top: 1px solid var(--line); background: var(--tint); font-size: 0.9375rem; color: var(--muted); }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 2rem; padding-block: 1.6rem; }
+  @media (max-width: 60rem) { .grid { grid-template-columns: 1fr; } }
+  @media (max-width: 34rem) { form { grid-template-columns: 1fr; } .button { width: 100%; } }
+</style>

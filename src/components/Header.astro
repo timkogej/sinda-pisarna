@@ -1,0 +1,57 @@
+---
+import type { Copy } from '../content/it';
+import { company } from '../content/site';
+import { it } from '../content/it';
+import { sl } from '../content/sl';
+interface Props { t: Copy; page: 'home' | 'buses' }
+const { t, page } = Astro.props;
+const target = t.other === 'sl' ? sl : it;
+const otherPath = page === 'home' ? target.path : target.busPath;
+const links = [
+  { label: t.nav.mail, href: `${t.path}#${t.ids.mail}` },
+  { label: t.nav.price, href: `${t.path}#${t.ids.price}` },
+  { label: t.nav.docs, href: `${t.path}#${t.ids.docs}` },
+  { label: t.nav.buses, href: t.busPath, current: page === 'buses' },
+  { label: t.nav.contact, href: `#${t.ids.contact}` },
+];
+---
+<header class="wrap">
+  <a class="brand" href={t.path}><strong>{company.brand}</strong><span>{t.brand}</span></a>
+  <nav class="wide" aria-label={t.menu}>
+    <ul>{links.map((item) => <li><a href={item.href} aria-current={item.current ? 'page' : undefined}>{item.label}</a></li>)}</ul>
+  </nav>
+  <a class="lang" href={otherPath} hreflang={t.other} lang={t.other}>{t.otherLabel}</a>
+  <details class="menu" data-menu>
+    <summary><span class="sr">{t.menu}</span><i></i></summary>
+    <nav aria-label={t.menu}>
+      <ul>
+        {links.map((item) => <li><a href={item.href} aria-current={item.current ? 'page' : undefined}>{item.label}</a></li>)}
+        <li><a href={otherPath} hreflang={t.other} lang={t.other}>{t.otherLabel}</a></li>
+      </ul>
+    </nav>
+  </details>
+</header>
+<style>
+  header { position: relative; z-index: 3; display: flex; align-items: center; height: var(--header); font-size: 0.9688rem; }
+  a { text-decoration: none; }
+  .brand { display: flex; align-items: center; margin-right: auto; font-size: 1.0625rem; letter-spacing: -0.01em; padding-block: 0.6rem; }
+  .brand strong { font-weight: 650; }
+  .brand span { margin-left: 0.7rem; padding-left: 0.7rem; border-left: 1px solid #c4cad5; color: #56607a; }
+  .wide ul { display: flex; gap: clamp(1.25rem, 2.2vw, 2.25rem); }
+  .wide a, .lang { display: block; padding-block: 0.6rem; color: #35405a; transition: color 0.15s; }
+  .wide a:hover, .lang:hover { color: #10182b; text-decoration: underline; text-underline-offset: 0.35em; }
+  .wide [aria-current] { color: #10182b; font-weight: 550; }
+  .lang { margin-left: 2.25rem; padding-left: 2.25rem; position: relative; }
+  .lang::before { content: ''; position: absolute; left: 0; top: 50%; height: 1.1rem; translate: 0 -50%; border-left: 1px solid #c4cad5; }
+  .menu { display: none; }
+  @media (max-width: 60rem) {
+    .wide, .lang { display: none; }
+    .menu { display: block; }
+    summary { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-right: -0.7rem; list-style: none; cursor: pointer; }
+    summary::-webkit-details-marker { display: none; }
+    i { width: 1.35rem; height: 0.5rem; border-block: 1.75px solid #10182b; }
+    [open] i { height: 0; border-bottom: 0; }
+    .menu nav { position: absolute; inset: 100% 0 auto; background: #fff; padding: 0.25rem var(--edge) 1.5rem; box-shadow: 0 24px 32px -20px rgb(16 24 43 / 0.25); border-top: 1px solid #e3e6ec; }
+    .menu li a { display: block; padding-block: 0.95rem; border-bottom: 1px solid #e3e6ec; font-size: 1.125rem; }
+  }
+</style>

@@ -1,0 +1,48 @@
+---
+import type { Copy } from '../content/it';
+import { viesCodes } from '../content/site';
+import Header from '../components/Header.astro';
+import Title from '../components/Title.astro';
+interface Props { t: Copy }
+const { t } = Astro.props;
+const b = t.buses;
+---
+<Header t={t} page="buses" />
+<div class="wrap intro" id="vsebina">
+  <div>
+    <Title text={b.title} as="h1" />
+    <p class="lead">{b.text}</p>
+    <a class="button" href={`#${t.ids.contact}`}>{b.cta}</a>
+  </div>
+  <figure>
+    <ul aria-hidden="true">{viesCodes.map((code) => <li class:list={{ mark: code === 'SI' || code === 'IT' }}>{code}</li>)}</ul>
+    <figcaption>{b.codes}</figcaption>
+  </figure>
+</div>
+<section class="section work">
+  <div class="wrap grid">
+    <h2>{b.itemsTitle}</h2>
+    <ul>{b.items.map((item) => <li><h3>{item.title}</h3><p>{item.text}</p></li>)}</ul>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap grid"><h2>{b.partnerTitle}</h2><p class="lead partner">{b.partner}</p></div>
+</section>
+<style>
+  .intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(2.5rem, 6vw, 6.5rem); align-items: center; padding-block: clamp(2.5rem, 6vw, 6.5rem) var(--section); }
+  .intro :global(h1) { font-size: clamp(2.375rem, 1.1rem + 2.75vw, 4.125rem); }
+  .lead { max-width: 34rem; }
+  .button { margin-top: 2rem; }
+  figure { margin: 0; }
+  figure ul { display: grid; grid-template-columns: repeat(9, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+  figure li { display: grid; place-items: center; aspect-ratio: 0.8; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); font-weight: 500; font-size: clamp(0.875rem, 1.15vw, 1.0625rem); color: var(--muted); }
+  figure .mark { color: #fff; background: var(--navy); }
+  figcaption { margin-top: 0.9rem; font-size: 0.9375rem; color: var(--muted); }
+  .work { background: var(--tint); }
+  .grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 2rem clamp(2.5rem, 6vw, 6.5rem); }
+  .work li { padding-block: 1.5rem; border-top: 1px solid var(--line); }
+  .work li:first-child { padding-top: 0; border-top: 0; }
+  .work li p { margin-top: 0.35rem; color: var(--muted); max-width: 38rem; }
+  .partner { margin: 0; max-width: 40rem; }
+  @media (max-width: 60rem) { .intro, .grid { grid-template-columns: 1fr; } }
+</style>

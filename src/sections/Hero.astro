@@ -1,0 +1,88 @@
+---
+import { Picture } from 'astro:assets';
+import type { Copy } from '../content/it';
+import { company } from '../content/site';
+import Header from '../components/Header.astro';
+import Postmark from '../components/Postmark.astro';
+import photo from '../assets/ovojnica.jpg';
+interface Props { t: Copy }
+const { t } = Astro.props;
+---
+<div class="hero">
+  <Header t={t} page="home" />
+  <div class="front" id="vsebina">
+    <div class="copy">
+      <h1>{t.hero.title}</h1>
+      <p class="text">{t.hero.text}</p>
+      <div class="ask">
+        <label for="company">{t.hero.inputLabel}</label>
+        <div class="row">
+          <input class="field" id="company" data-company-input data-fallback={t.hero.company} type="text" maxlength="60" placeholder={t.hero.placeholder} autocomplete="organization" spellcheck="false" enterkeyhint="done" />
+          <a class="button cta" href={`#${t.ids.contact}`}>{t.hero.cta}</a>
+        </div>
+      </div>
+      <p class="price"><strong>{company.monthly} € {t.hero.month}</strong><span>{t.hero.year}</span></p>
+    </div>
+
+    <div class="scene">
+      <div class="stage">
+        <Picture src={photo} alt="" formats={['avif', 'webp']} widths={[720, 1080, 1440, 2000]} sizes="(max-width: 60rem) 110vw, max(56vw, 95vh)" quality={78} loading="eager" fetchpriority="high" />
+        <div class="paper" data-paper>
+          <p class="address"><strong data-company>{t.hero.company}</strong><span>{company.street}</span><span>{company.postcode} {company.city}</span><span>{t.hero.country}</span></p>
+          <div class="postmark"><Postmark country={t.hero.country} /></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .front { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); height: calc(100svh - var(--header)); min-height: 35rem; max-height: 62rem; }
+  .copy { align-self: center; width: 100%; padding: 2rem clamp(2rem, 4vw, 5rem) 3rem max(var(--edge), calc((100cqw - 100rem) / 2 + var(--edge))); }
+  h1 { font-size: clamp(2.375rem, 1.1rem + 2.75vw, 4.125rem); max-width: 11.5em; }
+  .text { margin-top: 1.5rem; max-width: 29rem; font-size: clamp(1.0625rem, 0.98rem + 0.3vw, 1.25rem); line-height: 1.55; color: #4a546b; }
+
+  .ask { margin-top: 2.5rem; max-width: 33rem; }
+  label { display: block; margin-bottom: 0.6rem; font-size: 0.9375rem; font-weight: 500; }
+  .row { display: flex; gap: 0.6rem; }
+  .field { flex: 1; min-width: 0; }
+  .cta { flex: none; }
+  .price { display: flex; flex-wrap: wrap; gap: 0.15rem 0.6rem; margin-top: 1.4rem; font-size: 1rem; }
+  .price strong { font-weight: 600; }
+  .price span { color: #56607a; }
+
+  /* Izris je kvadrat, ki prekrije okvir; vse na papirju se meri v deležih izrisa (cqw). */
+  .scene { position: relative; overflow: hidden; container-type: size; background: #b9bec6; }
+  .stage { position: absolute; left: 50%; top: 50%; width: max(100cqw, 100cqh); aspect-ratio: 1; translate: -50% -50%; container-type: inline-size; }
+  .stage :global(img) { display: block; width: 100%; height: 100%; }
+  /* Lega se ujema z ovojnico »glavna« v scripts/ovojnica.py: 2.2 x 1.1 od 3.0, središče 0.10 pod sredino, 5 stopinj. */
+  .paper { position: absolute; left: 13.33%; top: 35%; width: 73.34%; height: 36.67%; rotate: -5deg; mix-blend-mode: multiply; }
+  .address { position: absolute; left: 38%; right: 5%; bottom: 10%; font-size: 2.55cqw; line-height: 1.38; color: #1b2233; }
+  .address strong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-weight: 600; font-size: 1.16em; line-height: 1.25; letter-spacing: -0.01em; margin-bottom: 0.12em; }
+  .address span { display: block; }
+  .postmark { position: absolute; right: 3.5%; top: 5%; width: 31%; rotate: -4deg; opacity: 0.88; }
+  .postmark :global(svg) { display: block; width: 100%; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .stage { animation: settle 1.8s var(--ease); }
+    /* Zaporedje vodi page.ts z razredoma: zakasnjene animacije CSS Chromium tu ni vedno dorisal. */
+    :global(.js) .paper:not(.is-done) .address > * { clip-path: inset(0 100% 0 0); transition: clip-path 0.5s cubic-bezier(0.4, 0, 0.3, 1); }
+    :global(.js) .paper:not(.is-done) .address > :global(.is-on) { clip-path: inset(0); }
+    :global(.js) .paper:not(.is-done) .postmark { opacity: 0; scale: 1.25; transition: opacity 0.16s linear, scale 0.3s cubic-bezier(0.3, 0, 0.2, 1); }
+    :global(.js) .paper:not(.is-done) .postmark:global(.is-on) { opacity: 0.88; scale: 1; }
+  }
+  @keyframes settle { from { scale: 1.06; } }
+
+  @media (max-width: 60rem) {
+    .front { grid-template-columns: 1fr; height: auto; max-height: none; }
+    .copy { max-width: 40rem; justify-self: start; padding: 1.75rem var(--edge) 2.5rem; }
+    .text { margin-top: 1.1rem; }
+    .ask { margin-top: 1.75rem; }
+    .scene { height: min(88vw, 40rem); }
+    .address { font-size: 2.9cqw; }
+  }
+  @media (max-width: 30rem) {
+    .row { flex-direction: column; }
+    .cta, .field { flex: none; width: 100%; }
+  }
+</style>
